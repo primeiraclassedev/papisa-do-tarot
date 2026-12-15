@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sarah — Papisa do Tarot | Consultas, Escola Conjunctio &amp; PapisaCast</title>
+  <meta name="description" content="Sarah, a Papisa do Tarot. Cartomante, professora de tarô na Escola Conjunctio em Teresina e online, e apresentadora do PapisaCast. Leitura simbólica e consciência nas escolhas.">
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Identidade Visual Editorial -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Header Editorial Minimalista -->
+  <header class="site-header sticky-top" id="siteHeader">
+    <nav class="navbar navbar-expand-lg" aria-label="Navegação principal">
+      <div class="container">
+        <a class="navbar-brand editorial-brand" href="#inicio">
+          <span class="brand-numeral" aria-hidden="true">II</span>
+          <span class="brand-name">PAPISA DO TAROT</span>
+        </a>
+
+        <button class="navbar-toggler editorial-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Alternar menu de navegação">
+          <span class="mono-label">MENU</span>
+          <i class="bi bi-list ms-1" aria-hidden="true"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto editorial-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="#sobre">Sobre</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#atendimentos">Atendimentos &amp; Aulas</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#papisacast">PapisaCast</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#comunidade">Comunidade</a>
+            </li>
+          </ul>
+
+          <div class="d-flex mt-3 mt-lg-0">
+            <button type="button" class="btn btn-editorial-primary" onclick="abrirWhatsApp('consulta')">
+              Agendar Consulta
+              <i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Hero Assimétrico (7/5 Colunas) -->
+    <section class="hero-section" id="inicio">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <!-- Coluna Esquerda (7 cols) -->
+          <div class="col-lg-7 hero-copy" data-reveal>
+            <div class="mono-tag mb-4">
+              <span class="gold-diamond" aria-hidden="true"></span>
+              <span>TERESINA • ONLINE • DESDE 2020</span>
+            </div>
+
+            <h1 class="hero-title mb-4">
+              Leitura simbólica como espelho de <em>escuta</em> e consciência nas suas escolhas.
+            </h1>
+
+            <p class="hero-subtitle mb-5">
+              Entre a tradição das cartas e a vida real sem filtros: atendimentos individuais de tarô, formação pela Escola Conjunctio e conversas francas no PapisaCast.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 hero-actions">
+              <button type="button" class="btn btn-editorial-primary btn-lg-editorial" onclick="abrirWhatsApp('consulta')">
+                <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>
+                Agendar Consulta no WhatsApp
+              </button>
+
+              <a href="#papisacast" class="btn btn-editorial-outline btn-lg-editorial">
+                <i class="bi bi-headphones me-2" aria-hidden="true"></i>
+                Ouvir PapisaCast
+              </a>
+            </div>
+
+            <div class="hero-footnote mt-5 pt-4">
+              <span class="mono-meta">ARCANO II — LA PAPESSE</span>
+              <span class="mono-meta">CARTOMANCIA &amp; DOCÊNCIA</span>
+            </div>
+          </div>
+
+          <!-- Coluna Direita (5 cols) — Moldura Proporção Carta 3:4 -->
+          <div class="col-lg-5" data-reveal>
+            <figure class="tarot-plate mb-0">
+              <div class="tarot-frame">
+                <div class="tarot-inner-border">
+                  <div class="tarot-media">
+                    <img
+                      src="assets/img/papisa_do_tarot.webp"
+                      alt="Sarah — Papisa do Tarot segurando a carta A Papisa"
+                      width="900"
+                      height="1200"
+                      class="tarot-photo"
+                    >
+                  </div>
+                </div>
+              </div>
+              <figcaption class="tarot-figcaption mt-3 d-flex justify-content-between">
+                <span class="mono-meta">ED. TERESINA / PI</span>
+                <span class="mono-meta">ARCANO II • LA PAPISA</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Faixa Divisória Tipográfica -->
+    <div class="editorial-ticker-band" aria-label="Pilares de atuação">
+      <div class="container">
+        <ul class="pillars-list list-unstyled mb-0">
+          <li>Consultas Individuais</li>
+          <li class="pillar-sep" aria-hidden="true">◆</li>
+          <li>Escola Conjunctio</li>
+          <li class="pillar-sep" aria-hidden="true">◆</li>
+          <li>PapisaCast</li>
+          <li class="pillar-sep" aria-hidden="true">◆</li>
+          <li>Comunidade</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 3. Seção "Sobre a Sarah" (Diagramação de Revista) -->
+    <section class="about-section" id="sobre">
+      <div class="container">
+        <div class="row g-5">
+          <!-- Coluna Lateral Estreita: Ficha Técnica & Citação -->
+          <aside class="col-lg-4" data-reveal>
+            <div class="editorial-dossier">
+              <span class="section-index">01 / PERFIL EDITORIAL</span>
+              <h2 class="section-heading mt-2 mb-4">Sobre a Sarah</h2>
+
+              <dl class="dossier-list mb-4">
+                <div class="dossier-row">
+                  <dt>Nome</dt>
+                  <dd>Sarah — Papisa do Tarot</dd>
+                </div>
+                <div class="dossier-row">
+                  <dt>Cidade</dt>
+                  <dd>Teresina / PI &amp; Online</dd>
+                </div>
+                <div class="dossier-row">
+                  <dt>Atuação</dt>
+                  <dd>Cartomante &amp; Professora na Escola Conjunctio</dd>
+                </div>
+                <div class="dossier-row">
+                  <dt>Podcast</dt>
+                  <dd>Apresentadora do PapisaCast</dd>
+                </div>
+                <div class="dossier-row">
+                  <dt>Trajetória</dt>
+                  <dd>Cartomancia e conteúdo desde 2020</dd>
+                </div>
+              </dl>
+
+              <blockquote class="editorial-quote mb-0">
+                <p>
+                  “O mundo dos símbolos me ensinou a enxergar além da superfície — e ajudar outras pessoas a acessar esse lugar virou a minha missão.”
+                </p>
+                <footer class="quote-author mt-3">— SARAH, PAPISA DO TAROT</footer>
+              </blockquote>
+            </div>
+          </aside>
+
+          <!-- Coluna Principal: Texto Oficial Integral com Capitular -->
+          <div class="col-lg-8" data-reveal>
+            <article class="magazine-essay">
+              <div class="essay-header mb-4 pb-3">
+                <span class="mono-meta">CARTA DE APRESENTAÇÃO</span>
+                <span class="mono-meta">ESCUTA • SÍMBOLO • RENÚNCIA • CONSCIÊNCIA</span>
+              </div>
+
+              <div class="essay-body">
+                <p class="drop-cap">
+                  Eu sou a Sarah, a Papisa do Tarot. Sou cartomante e criadora de conteúdo desde 2020, e foi o tarô que uniu duas coisas que sempre fizeram parte de mim: a escuta e a criatividade. O mundo dos símbolos me ensinou a enxergar além da superfície — e ajudar outras pessoas a acessar esse lugar virou a minha missão.
+                </p>
+
+                <p>
+                  O tarô cruzou o meu caminho para transformá-lo para sempre. Fora do filtro das redes sociais, a cartomancia tem muitos altos e baixos: exige abrir mão de coisas e de pessoas. Mas foram essas renúncias que me tornaram mais consciente das minhas próprias escolhas — e é essa consciência que eu levo para cada consulta e cada aula.
+                </p>
+
+                <p>
+                  Hoje, além dos atendimentos, ensino tarô na Escola Conjunctio, em Teresina e online, e apresento o PapisaCast, meu podcast no Spotify e no YouTube.
+                </p>
+
+                <p class="mb-0">
+                  E o que realmente importa sobre mim? Sou mãe do Ícaro, mãe de pet, casada com o Tales — uma pessoa comum, também em busca da felicidade, assim como você. Se achegue e fique por aqui: tem muita coisa incrível sendo preparada, e eu quero você fazendo parte disso.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Atendimentos e Aulas (Lista Editorial Numerada — Sem Cards Genéricos) -->
+    <section class="services-section" id="atendimentos">
+      <div class="container">
+        <div class="row align-items-end mb-5 g-4" data-reveal>
+          <div class="col-lg-7">
+            <span class="section-index">02 / AGENDA &amp; FORMAÇÃO</span>
+            <h2 class="section-heading mt-2 mb-0">Atendimentos, Aulas e Comunidade</h2>
+          </div>
+          <div class="col-lg-5">
+            <p class="services-intro mb-0">
+              Escolha o formato adequado para o seu momento. Cada agendamento é conduzido diretamente pelo WhatsApp com clareza de horários e formato.
+            </p>
+          </div>
+        </div>
+
+        <div class="editorial-ledger" data-reveal>
+          <!-- Item I -->
+          <div class="ledger-row">
+            <div class="row align-items-center g-4">
+              <div class="col-md-1">
+                <span class="roman-numeral">I.</span>
+              </div>
+              <div class="col-md-7 col-lg-8">
+                <div class="mono-meta mb-2">ONLINE OU PRESENCIAL EM TERESINA</div>
+                <h3 class="ledger-title mb-2">Consulta de Tarô Individual</h3>
+                <p class="ledger-desc mb-0">
+                  Sessão particular de leitura simbólica focada em escuta atenta, leitura dos cenários e tomada de decisão consciente diante dos seus dilemas atuais.
+                </p>
+              </div>
+              <div class="col-md-4 col-lg-3 text-md-end">
+                <button type="button" class="btn btn-editorial-primary w-100 w-md-auto" onclick="abrirWhatsApp('consulta')">
+                  Agendar Consulta
+                  <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item II -->
+          <div class="ledger-row">
+            <div class="row align-items-center g-4">
+              <div class="col-md-1">
+                <span class="roman-numeral">II.</span>
+              </div>
+              <div class="col-md-7 col-lg-8">
+                <div class="mono-meta mb-2">TERESINA E ONLINE • ESCOLA CONJUNCTIO</div>
+                <h3 class="ledger-title mb-2">Formação e Aulas na Escola Conjunctio</h3>
+                <p class="ledger-desc mb-0">
+                  Ensino estruturado de tarô, simbologia dos arcanos e prática cartomântica ética para quem deseja aprender do zero ou aprofundar a leitura com consistência.
+                </p>
+              </div>
+              <div class="col-md-4 col-lg-3 text-md-end">
+                <button type="button" class="btn btn-editorial-outline w-100 w-md-auto" onclick="abrirWhatsApp('escola')">
+                  Saber sobre Aulas
+                  <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item III -->
+          <div class="ledger-row">
+            <div class="row align-items-center g-4">
+              <div class="col-md-1">
+                <span class="roman-numeral">III.</span>
+              </div>
+              <div class="col-md-7 col-lg-8">
+                <div class="mono-meta mb-2">ACESSO DIRETO &amp; NOVIDADES EM PRIMEIRA MÃO</div>
+                <h3 class="ledger-title mb-2">Comunidade Exclusiva no WhatsApp</h3>
+                <p class="ledger-desc mb-0">
+                  Espaço próximo para acompanhar novos episódios do PapisaCast, abertura de agenda, avisos de turmas da Escola Conjunctio e reflexões simbólicas.
+                </p>
+              </div>
+              <div class="col-md-4 col-lg-3 text-md-end">
+                <button type="button" class="btn btn-editorial-outline w-100 w-md-auto" onclick="abrirWhatsApp('comunidade')">
+                  Solicitar Acesso
+                  <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Seção Escura — PapisaCast (#1D3557) -->
+    <section class="podcast-section" id="papisacast">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <!-- Coluna Esquerda (5 cols): Capa Quadrada 1:1 do Podcast -->
+          <div class="col-lg-5" data-reveal>
+            <figure class="podcast-cover-frame">
+              <img
+                src="assets/img/papisa_cast.webp"
+                alt="Capa do podcast PapisaCast por Sarah Gomes"
+                width="1000"
+                height="1000"
+                loading="lazy"
+                class="podcast-cover-img"
+              >
+            </figure>
+          </div>
+
+          <!-- Coluna Direita (7 cols): Apresentação & Links Reais -->
+          <div class="col-lg-7" data-reveal>
+            <span class="section-index text-gold-accent">03 / PODCAST</span>
+            <h2 class="section-heading text-cream mt-2 mb-4">PapisaCast</h2>
+
+            <p class="podcast-lead mb-4">
+              Conversas sobre tarô sem filtro, espiritualidade pé no chão, processos criativos e os bastidores reais da cartomancia e da vida cotidiana.
+            </p>
+
+            <p class="podcast-body mb-5">
+              Disponível em áudio no Spotify e em vídeo no YouTube para você acompanhar de onde estiver — seja durante os estudos das cartas ou na sua rotina.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3">
+              <a href="https://open.spotify.com/show/1Yp1RqwWb3w6y8RJ3cipdU?si=nInZbuR6TMCg0piNfC6tKw&nd=1&dlsi=aab4ea619e8c4082" target="_blank" rel="noopener noreferrer" class="btn btn-editorial-primary btn-lg-editorial">
+                <i class="bi bi-spotify me-2" aria-hidden="true"></i>
+                Ouvir no Spotify
+              </a>
+
+              <a href="https://www.youtube.com/channel/UCfU3D1P1-rAXLMChZvK6Wgg" target="_blank" rel="noopener noreferrer" class="btn btn-editorial-cream-outline btn-lg-editorial">
+                <i class="bi bi-youtube me-2" aria-hidden="true"></i>
+                Assistir no YouTube
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Chamada para Comunidade & Rodapé (#1D3557) -->
+  <footer class="site-footer" id="comunidade">
+    <div class="container">
+      <!-- Chamada para Comunidade Oficial -->
+      <div class="community-band pb-5 mb-5" data-reveal>
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <span class="section-index text-gold-accent">04 / COMUNIDADE OFICIAL</span>
+            <h2 class="community-title mt-2 mb-3">
+              Se achegue e faça parte do Grupo Oficial no WhatsApp.
+            </h2>
+            <p class="community-desc mb-0">
+              Receba em primeira mão as datas de abertura de agenda, novos episódios do PapisaCast e novidades sobre as turmas da Escola Conjunctio.
+            </p>
+          </div>
+          <div class="col-lg-5 text-lg-end">
+            <div class="d-flex flex-wrap justify-content-lg-end gap-3">
+              <a href="https://web.whatsapp.com/accept?code=CLrsOAZjCyx7zEtvBpHyMX&utm_campaign=wa_chat_v2" target="_blank" rel="noopener noreferrer" class="btn btn-editorial-primary btn-lg-editorial">
+                <i class="bi bi-people me-2" aria-hidden="true"></i>
+                Entrar no Grupo do WhatsApp
+              </a>
+              <button type="button" class="btn btn-editorial-cream-outline btn-lg-editorial" onclick="abrirWhatsApp('geral')">
+                Falar com a Sarah
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grade Estruturada do Rodapé -->
+      <div class="row g-5 pb-5">
+        <div class="col-lg-4">
+          <div class="footer-brand mb-3">
+            <span class="brand-numeral text-gold-accent">II</span>
+            <span class="brand-name text-cream">PAPISA DO TAROT</span>
+          </div>
+          <p class="footer-bio mb-4">
+            Sarah — Cartomante, criadora de conteúdo desde 2020, professora na Escola Conjunctio e apresentadora do PapisaCast. Atendimentos presenciais em Teresina/PI e online para todo o mundo.
+          </p>
+          <a href="https://wa.me/5586988827270" target="_blank" rel="noopener noreferrer" class="footer-direct-link">
+            <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>
+            +55 (86) 98882-7270
+          </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2 offset-lg-1">
+          <h3 class="footer-col-title mb-3">Navegação</h3>
+          <ul class="list-unstyled footer-links mb-0">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre a Sarah</a></li>
+            <li><a href="#atendimentos">Atendimentos &amp; Aulas</a></li>
+            <li><a href="#papisacast">PapisaCast</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <h3 class="footer-col-title mb-3">Contato &amp; Grupo</h3>
+          <ul class="list-unstyled footer-links mb-0">
+            <li>
+              <a href="https://wa.me/5586988827270" target="_blank" rel="noopener noreferrer">
+                WhatsApp Direto
+              </a>
+            </li>
+            <li>
+              <a href="https://web.whatsapp.com/accept?code=CLrsOAZjCyx7zEtvBpHyMX&utm_campaign=wa_chat_v2" target="_blank" rel="noopener noreferrer">
+                Grupo Oficial WhatsApp
+              </a>
+            </li>
+            <li>
+              <button type="button" class="footer-link-btn" onclick="abrirWhatsApp('consulta')">
+                Agendar Consulta
+              </button>
+            </li>
+            <li>
+              <button type="button" class="footer-link-btn" onclick="abrirWhatsApp('escola')">
+                Escola Conjunctio
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+          <h3 class="footer-col-title mb-3">Canais &amp; Redes</h3>
+          <ul class="list-unstyled footer-links footer-socials mb-0">
+            <li>
+              <a href="https://www.instagram.com/papisadotarot/" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-instagram me-2" aria-hidden="true"></i>Instagram (@papisadotarot)
+              </a>
+            </li>
+            <li>
+              <a href="https://open.spotify.com/show/1Yp1RqwWb3w6y8RJ3cipdU?si=nInZbuR6TMCg0piNfC6tKw&nd=1&dlsi=aab4ea619e8c4082" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-spotify me-2" aria-hidden="true"></i>Spotify (PapisaCast)
+              </a>
+            </li>
+            <li>
+              <a href="https://www.youtube.com/channel/UCfU3D1P1-rAXLMChZvK6Wgg" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-youtube me-2" aria-hidden="true"></i>YouTube
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/papisa-do-tarot/" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-linkedin me-2" aria-hidden="true"></i>LinkedIn
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Colofão -->
+      <div class="footer-colophon pt-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+        <span class="mono-meta">© <span id="current-year">2026</span> SARAH — PAPISA DO TAROT. TODOS OS DIREITOS RESERVADOS.</span>
+        <span class="mono-meta">TERESINA / PIAUÍ • BRASIL</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3.3 Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

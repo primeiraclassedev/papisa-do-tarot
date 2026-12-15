@@ -1,0 +1,705 @@
+/* ==========================================================================
+   SARAH — PAPISA DO TAROT
+   Direção de Arte Editorial: Livro de Arte Contemporâneo & Tarô Clássico
+   ========================================================================== */
+
+:root {
+  /* Paleta Estrita */
+  --bg-cream: #F7EFE3;
+  --text-ink: #2B1210;
+  --brand-red: #D92323;
+  --night-blue: #1D3557;
+  --arcane-gold: #C9A227;
+
+  /* Tipografia */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* Sobrescrita de Tokens Bootstrap (Cantos Secos) */
+  --bs-border-radius: 0px;
+  --bs-border-radius-sm: 0px;
+  --bs-border-radius-lg: 0px;
+  --bs-border-radius-xl: 0px;
+  --bs-border-radius-pill: 0px;
+  --bs-body-bg: var(--bg-cream);
+  --bs-body-color: var(--text-ink);
+  --bs-body-font-family: var(--font-body);
+}
+
+/* Base & Reset Editorial */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--text-ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  background-color: var(--brand-red);
+  color: var(--bg-cream);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+:focus-visible {
+  outline: 1px solid var(--arcane-gold);
+  outline-offset: 3px;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   Tipografia Utilitária
+   ========================================================================== */
+.mono-tag,
+.mono-meta,
+.mono-label,
+.section-index {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.mono-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--text-ink);
+}
+
+.mono-meta {
+  color: rgba(43, 18, 16, 0.72);
+}
+
+.section-index {
+  display: block;
+  color: var(--brand-red);
+}
+
+.text-gold-accent {
+  color: var(--arcane-gold) !important;
+}
+
+.text-cream {
+  color: var(--bg-cream) !important;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 4vw, 3.35rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--text-ink);
+}
+
+.gold-diamond {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--arcane-gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Botões Secos & Filetes (Zero Border-Radius / Zero Sombras)
+   ========================================================================== */
+.btn {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.4rem;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-lg-editorial {
+  padding: 1rem 1.75rem;
+}
+
+.btn-editorial-primary {
+  background-color: var(--brand-red);
+  color: var(--bg-cream);
+  border: 1px solid var(--brand-red);
+}
+
+.btn-editorial-primary:hover,
+.btn-editorial-primary:focus {
+  background-color: var(--text-ink);
+  border-color: var(--text-ink);
+  color: var(--bg-cream);
+}
+
+.btn-editorial-outline {
+  background-color: transparent;
+  color: var(--text-ink);
+  border: 1px solid var(--text-ink);
+}
+
+.btn-editorial-outline:hover,
+.btn-editorial-outline:focus {
+  background-color: var(--text-ink);
+  border-color: var(--text-ink);
+  color: var(--bg-cream);
+}
+
+.btn-editorial-cream-outline {
+  background-color: transparent;
+  color: var(--bg-cream);
+  border: 1px solid rgba(247, 239, 227, 0.55);
+}
+
+.btn-editorial-cream-outline:hover,
+.btn-editorial-cream-outline:focus {
+  background-color: var(--bg-cream);
+  border-color: var(--bg-cream);
+  color: var(--night-blue);
+}
+
+/* ==========================================================================
+   1. Header Editorial Minimalista
+   ========================================================================== */
+.site-header {
+  background-color: var(--bg-cream);
+  border-bottom: 1px solid rgba(43, 18, 16, 0.22);
+  padding: 0.65rem 0;
+  transition: border-color 0.25s ease, padding 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  border-bottom-color: var(--text-ink);
+  padding: 0.35rem 0;
+}
+
+.editorial-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0;
+  color: var(--text-ink) !important;
+}
+
+.brand-numeral {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid var(--arcane-gold);
+  color: var(--brand-red);
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.editorial-nav .nav-link {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(43, 18, 16, 0.78);
+  padding: 0.5rem 1rem !important;
+  position: relative;
+}
+
+.editorial-nav .nav-link:hover,
+.editorial-nav .nav-link.active {
+  color: var(--brand-red);
+}
+
+.editorial-nav .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.2rem;
+  height: 1px;
+  background-color: var(--brand-red);
+}
+
+.editorial-toggler {
+  border: 1px solid var(--text-ink);
+  border-radius: 0;
+  padding: 0.45rem 0.75rem;
+  color: var(--text-ink);
+  display: inline-flex;
+  align-items: center;
+}
+
+.editorial-toggler:focus {
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   2. Hero Assimétrico (7/5)
+   ========================================================================== */
+.hero-section {
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0 clamp(4rem, 6vw, 6rem);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.75rem, 5.4vw, 4.65rem);
+  line-height: 1.01;
+  letter-spacing: -0.03em;
+  color: var(--text-ink);
+}
+
+.hero-title em {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--brand-red);
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: rgba(43, 18, 16, 0.85);
+  max-width: 56ch;
+}
+
+.hero-footnote {
+  border-top: 1px solid rgba(43, 18, 16, 0.22);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Moldura Carta de Tarô (Proporção 3:4 & Limites Responsivos) */
+.tarot-plate {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.tarot-frame {
+  border: 1px solid var(--text-ink);
+  padding: 10px;
+  background-color: var(--bg-cream);
+}
+
+.tarot-inner-border {
+  border: 1px solid var(--arcane-gold);
+  padding: 10px;
+}
+
+.tarot-media {
+  aspect-ratio: 3 / 4;
+  width: 120%;
+  overflow: hidden;
+  background-color: var(--bg-cream);
+}
+
+.tarot-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .tarot-plate {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}
+
+@media (min-width: 992px) {
+  .tarot-plate {
+    max-width: 440px;
+    width: 100%;
+    margin: 0 0 0 auto;
+  }
+}
+
+/* ==========================================================================
+   3. Faixa Divisória Tipográfica
+   ========================================================================== */
+.editorial-ticker-band {
+  border-top: 1px solid var(--text-ink);
+  border-bottom: 1px solid var(--text-ink);
+  padding: 1.15rem 0;
+}
+
+.pillars-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+
+.pillar-sep {
+  color: var(--arcane-gold);
+  font-style: normal;
+  font-size: 0.7rem;
+}
+
+/* ==========================================================================
+   4. Seção "Sobre a Sarah" (Revista)
+   ========================================================================== */
+.about-section {
+  padding: clamp(4rem, 7vw, 6.5rem) 0;
+  border-bottom: 1px solid rgba(43, 18, 16, 0.2);
+}
+
+.editorial-dossier {
+  border-top: 2px solid var(--text-ink);
+  padding-top: 1.5rem;
+}
+
+.dossier-list {
+  border-top: 1px solid rgba(43, 18, 16, 0.25);
+}
+
+.dossier-row {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(43, 18, 16, 0.2);
+}
+
+.dossier-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(43, 18, 16, 0.65);
+  margin-bottom: 0.2rem;
+}
+
+.dossier-row dd {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.editorial-quote {
+  border-left: 1px solid var(--arcane-gold);
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  margin-top: 2rem;
+}
+
+.editorial-quote p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.35rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.quote-author {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--brand-red);
+}
+
+.magazine-essay {
+  padding-left: 0;
+}
+
+@media (min-width: 992px) {
+  .magazine-essay {
+    padding-left: 2.25rem;
+    border-left: 1px solid rgba(43, 18, 16, 0.2);
+  }
+}
+
+.essay-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-bottom: 1px solid rgba(43, 18, 16, 0.25);
+}
+
+.essay-body p {
+  font-size: 1.06rem;
+  line-height: 1.85;
+  margin-bottom: 1.65rem;
+  color: rgba(43, 18, 16, 0.92);
+  max-width: 66ch;
+}
+
+.drop-cap::first-letter {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 4.35rem;
+  line-height: 0.82;
+  float: left;
+  padding-top: 0.25rem;
+  padding-right: 0.75rem;
+  padding-bottom: 0.1rem;
+  color: var(--brand-red);
+}
+
+/* ==========================================================================
+   5. Atendimentos e Aulas (Lista Editorial Numerada)
+   ========================================================================== */
+.services-section {
+  padding: clamp(4rem, 7vw, 6.5rem) 0;
+}
+
+.services-intro {
+  font-size: 1rem;
+  color: rgba(43, 18, 16, 0.82);
+}
+
+.editorial-ledger {
+  border-top: 1px solid var(--text-ink);
+}
+
+.ledger-row {
+  padding: 2.25rem 0;
+  border-bottom: 1px solid rgba(43, 18, 16, 0.22);
+  transition: border-color 0.2s ease;
+}
+
+.ledger-row:last-child {
+  border-bottom-color: var(--text-ink);
+}
+
+.ledger-row:hover {
+  border-bottom-color: var(--arcane-gold);
+}
+
+.roman-numeral {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.35rem;
+  line-height: 1;
+  color: var(--brand-red);
+}
+
+.ledger-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.ledger-desc {
+  font-size: 0.98rem;
+  color: rgba(43, 18, 16, 0.82);
+  max-width: 62ch;
+}
+
+/* ==========================================================================
+   6. Seção Escura — PapisaCast (#1D3557)
+   ========================================================================== */
+.podcast-section {
+  background-color: var(--night-blue);
+  color: var(--bg-cream);
+  padding: clamp(4.5rem, 7vw, 6.75rem) 0;
+  border-top: 1px solid var(--arcane-gold);
+}
+
+.podcast-section .mono-meta {
+  color: rgba(247, 239, 227, 0.72);
+}
+
+/* Capa 1:1 do PapisaCast com Limites Responsivos e Borda Sutil */
+.podcast-cover-frame {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto 1.5rem auto;
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  overflow: hidden;
+  background-color: var(--night-blue);
+}
+
+.podcast-cover-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .podcast-cover-frame {
+    max-width: 320px;
+    
+  }
+}
+
+@media (min-width: 992px) {
+  .podcast-cover-frame {
+    max-width: 360px;
+    width: 100%;
+    margin: 0;
+  }
+}
+
+.podcast-lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--bg-cream);
+}
+
+.podcast-body {
+  color: rgba(247, 239, 227, 0.82);
+  max-width: 56ch;
+}
+
+/* ==========================================================================
+   7. Comunidade & Rodapé (#1D3557)
+   ========================================================================== */
+.site-footer {
+  background-color: var(--night-blue);
+  color: var(--bg-cream);
+  border-top: 1px solid rgba(201, 162, 39, 0.45);
+  padding: clamp(4rem, 6vw, 5.5rem) 0 2.5rem;
+}
+
+.site-footer .mono-meta {
+  color: rgba(247, 239, 227, 0.68);
+}
+
+.community-band {
+  border-bottom: 1px solid rgba(201, 162, 39, 0.45);
+}
+
+.community-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--bg-cream);
+}
+
+.community-desc {
+  color: rgba(247, 239, 227, 0.82);
+  max-width: 58ch;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-bio {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: rgba(247, 239, 227, 0.78);
+}
+
+.footer-direct-link {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: var(--bg-cream);
+  border-bottom: 1px solid var(--arcane-gold);
+  padding-bottom: 0.2rem;
+}
+
+.footer-direct-link:hover {
+  color: var(--arcane-gold);
+}
+
+.footer-col-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--arcane-gold);
+}
+
+.footer-links li {
+  margin-bottom: 0.6rem;
+}
+
+.footer-links a,
+.footer-link-btn {
+  font-size: 0.92rem;
+  color: rgba(247, 239, 227, 0.82);
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.footer-links a:hover,
+.footer-link-btn:hover {
+  color: var(--bg-cream);
+  text-decoration: underline;
+  text-decoration-color: var(--arcane-gold);
+  text-underline-offset: 4px;
+}
+
+.footer-colophon {
+  border-top: 1px solid rgba(247, 239, 227, 0.18);
+}
+
+/* ==========================================================================
+   Microinteração Editorial Sutil (Reveal progressivo)
+   ========================================================================== */
+[data-reveal] {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.js-reveal-ready [data-reveal]:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    transition: none;
+  }
+}
+
+/* Ajustes Responsivos Pontuais */
+@media (max-width: 991.98px) {
+  .editorial-nav .nav-link.active::after {
+    display: none;
+  }
+}

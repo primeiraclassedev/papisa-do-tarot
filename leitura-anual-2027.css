@@ -1,0 +1,712 @@
+:root {
+  /* Paleta da marca Papisa do Tarot */
+  --color-vermelho-papisa: #D92323;
+  --color-vermelho-hover: #B51B1B;
+  --color-creme-carta: #F7EFE3;
+  --color-tinta-noite: #2B1210;
+  --color-azul-noite: #1D3557;
+  --color-dourado-arcano: #C9A227;
+
+  /* Derivacoes tonais consistentes com a paleta */
+  --color-branco-texto: #FFFFFF;
+  --color-card-destaque: color-mix(in srgb, var(--color-creme-carta) 88%, var(--color-dourado-arcano) 12%);
+  --color-tinta-suave: color-mix(in srgb, var(--color-tinta-noite) 82%, var(--color-creme-carta) 18%);
+  --color-tinta-media: color-mix(in srgb, var(--color-tinta-noite) 68%, var(--color-creme-carta) 32%);
+  --color-borda-discreta: color-mix(in srgb, var(--color-dourado-arcano) 42%, transparent);
+  --color-borda-sutil-tinta: color-mix(in srgb, var(--color-tinta-noite) 22%, transparent);
+  --color-creme-rodape-suave: color-mix(in srgb, var(--color-creme-carta) 84%, transparent);
+
+  /* Tipografia e curvas de movimento */
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-interface: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Sobrescrita das variaveis globais do Bootstrap 5 */
+  --bs-body-bg: var(--color-creme-carta);
+  --bs-body-color: var(--color-tinta-noite);
+  --bs-body-font-family: var(--font-interface);
+  --bs-heading-color: var(--color-tinta-noite);
+  --bs-primary: var(--color-vermelho-papisa);
+  --bs-primary-rgb: 217, 35, 35;
+  --bs-link-color: var(--color-vermelho-hover);
+  --bs-link-hover-color: var(--color-tinta-noite);
+  --bs-border-color: var(--color-borda-discreta);
+  --bs-border-radius: 2px;
+  --bs-border-radius-sm: 2px;
+  --bs-border-radius-lg: 2px;
+  --bs-focus-ring-width: 2px;
+  --bs-focus-ring-opacity: 1;
+  --bs-focus-ring-color: var(--color-vermelho-papisa);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background-color: var(--color-creme-carta);
+  color: var(--color-tinta-noite);
+  font-family: var(--font-interface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-vermelho-papisa);
+  color: var(--color-branco-texto);
+}
+
+/* Foco acessivel padronizado sem vazamento de azul do Bootstrap */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-vermelho-papisa);
+  outline-offset: 2px;
+  box-shadow: none !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1080;
+  background-color: var(--color-tinta-noite);
+  color: var(--color-creme-carta);
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 2px;
+  text-decoration: none;
+}
+
+/* Icones Lucide */
+.icon-sm {
+  width: 1rem;
+  height: 1rem;
+}
+
+.icon-check {
+  width: 1.0625rem;
+  height: 1.0625rem;
+  color: var(--color-vermelho-hover);
+}
+
+/* 1. Header Minimo */
+.site-header {
+  background-color: color-mix(in srgb, var(--color-creme-carta) 96%, transparent);
+  backdrop-filter: blur(2px);
+  border-bottom: 1px solid var(--color-borda-discreta);
+}
+
+.brand-wordmark {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.45rem, 2.5vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-tinta-noite);
+}
+
+.brand-wordmark:hover {
+  color: var(--color-tinta-noite);
+}
+
+.btn-back {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-tinta-noite);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-borda-sutil-tinta);
+  border-radius: 2px;
+  transition:
+    border-color 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+.btn-back:hover {
+  border-color: var(--color-tinta-noite);
+  color: var(--color-vermelho-hover);
+}
+
+.btn-back:active {
+  transform: scale(0.97);
+}
+
+/* 2. Secoes & Tipografia Editorial */
+.section-hero {
+  padding-block: 4.5rem 5rem;
+}
+
+.section-band {
+  padding-block: 4.5rem;
+}
+
+@media (min-width: 992px) {
+  .section-hero {
+    padding-block: 6rem 6.5rem;
+  }
+
+  .section-band {
+    padding-block: 5.75rem;
+  }
+}
+
+.border-top-arcano {
+  border-top: 1px solid var(--color-borda-discreta);
+}
+
+.hero-rays {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: 55%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+  color: var(--color-azul-noite);
+  opacity: 0.065;
+}
+
+.hero-rays-svg {
+  width: 480px;
+  max-width: none;
+  height: auto;
+  transform: translateX(22%);
+}
+
+.eyebrow-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-tinta-suave);
+}
+
+.eyebrow-rule {
+  display: inline-block;
+  width: 2rem;
+  height: 1px;
+  background-color: var(--color-dourado-arcano);
+}
+
+.hero-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(2.85rem, 6vw, 4.75rem);
+  font-weight: 500;
+  line-height: 1.03;
+  letter-spacing: -0.015em;
+  color: var(--color-tinta-noite);
+}
+
+.hero-subtitle {
+  font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
+  line-height: 1.65;
+  color: var(--color-tinta-suave);
+  max-width: 39rem;
+}
+
+.section-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(2.15rem, 4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.08;
+  color: var(--color-tinta-noite);
+}
+
+.section-lead {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--color-tinta-suave);
+}
+
+/* Botoes */
+.btn-papisa-primary {
+  --bs-btn-bg: var(--color-vermelho-papisa);
+  --bs-btn-border-color: var(--color-vermelho-papisa);
+  --bs-btn-color: var(--color-branco-texto);
+  --bs-btn-hover-bg: var(--color-vermelho-hover);
+  --bs-btn-hover-border-color: var(--color-vermelho-hover);
+  --bs-btn-hover-color: var(--color-branco-texto);
+  --bs-btn-active-bg: var(--color-vermelho-hover);
+  --bs-btn-active-border-color: var(--color-vermelho-hover);
+  --bs-btn-active-color: var(--color-branco-texto);
+  --bs-btn-border-radius: 2px;
+  --bs-btn-padding-x: 1.75rem;
+  --bs-btn-padding-y: 0.9375rem;
+  --bs-btn-font-weight: 600;
+  --bs-btn-font-size: 0.9375rem;
+  min-height: 48px;
+  transition:
+    background-color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+.btn-papisa-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-papisa-outline {
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--color-tinta-noite);
+  --bs-btn-color: var(--color-tinta-noite);
+  --bs-btn-hover-bg: var(--color-tinta-noite);
+  --bs-btn-hover-border-color: var(--color-tinta-noite);
+  --bs-btn-hover-color: var(--color-creme-carta);
+  --bs-btn-active-bg: var(--color-tinta-noite);
+  --bs-btn-active-border-color: var(--color-tinta-noite);
+  --bs-btn-active-color: var(--color-creme-carta);
+  --bs-btn-border-radius: 2px;
+  --bs-btn-padding-x: 1.75rem;
+  --bs-btn-padding-y: 0.9375rem;
+  --bs-btn-font-weight: 600;
+  --bs-btn-font-size: 0.9375rem;
+  min-height: 48px;
+  transition:
+    background-color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+.btn-papisa-outline:active {
+  transform: scale(0.97);
+}
+
+@media (min-width: 768px) {
+  .btn-submit-editorial {
+    min-width: 18rem;
+  }
+}
+
+/* 3. Cards Comparativos */
+.offer-card {
+  border: 1px solid var(--color-borda-sutil-tinta);
+  border-radius: 2px;
+  padding: 2rem;
+  background-color: var(--color-creme-carta);
+}
+
+.offer-card--featured {
+  border: 1.5px solid var(--color-dourado-arcano);
+  background-color: var(--color-card-destaque);
+}
+
+@media (min-width: 768px) {
+  .offer-card {
+    padding: 2.5rem;
+  }
+}
+
+.badge-editorial {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-vermelho-hover);
+  border-bottom: 1px solid var(--color-dourado-arcano);
+  padding-bottom: 0.15rem;
+}
+
+.badge-subtle {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-tinta-media);
+}
+
+.offer-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.85rem, 3vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--color-tinta-noite);
+}
+
+.price-block {
+  border-bottom: 1px solid var(--color-borda-discreta);
+}
+
+.price-value {
+  font-family: var(--font-editorial);
+  font-size: clamp(2.5rem, 4.5vw, 3.15rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-vermelho-hover);
+}
+
+.price-method {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-tinta-noite);
+}
+
+.price-note {
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--color-tinta-media);
+  margin-top: 0.35rem;
+}
+
+.offer-list li {
+  font-size: 0.96875rem;
+  line-height: 1.6;
+  color: var(--color-tinta-suave);
+}
+
+.editorial-callout {
+  border-left: 2px solid var(--color-dourado-arcano);
+  padding: 0.625rem 0 0.625rem 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-tinta-noite);
+}
+
+/* 4. Passos */
+.step-item {
+  border-top: 1px solid var(--color-borda-discreta);
+}
+
+.step-number {
+  font-family: var(--font-editorial);
+  font-size: 2.35rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-vermelho-hover);
+}
+
+.step-title {
+  font-family: var(--font-editorial);
+  font-size: 1.55rem;
+  font-weight: 500;
+  color: var(--color-tinta-noite);
+}
+
+.step-text {
+  font-size: 0.96875rem;
+  line-height: 1.6;
+  color: var(--color-tinta-suave);
+}
+
+/* 5. Formulario Editorial */
+.form-wrapper {
+  border: 1px solid var(--color-borda-discreta);
+  border-radius: 2px;
+  padding: 1.75rem;
+  background-color: var(--color-creme-carta);
+}
+
+@media (min-width: 768px) {
+  .form-wrapper {
+    padding: 2.75rem;
+  }
+}
+
+.form-label-editorial {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-tinta-noite);
+  margin-bottom: 0.5rem;
+}
+
+.required-mark {
+  color: var(--color-vermelho-hover);
+}
+
+.form-control-editorial {
+  min-height: 48px;
+  background-color: var(--color-branco-texto);
+  color: var(--color-tinta-noite);
+  border: 1px solid var(--color-borda-sutil-tinta);
+  border-radius: 2px;
+  padding: 0.75rem 0.95rem;
+  font-size: 1rem;
+  transition:
+    border-color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out);
+}
+
+.form-control-editorial:hover {
+  border-color: var(--color-tinta-noite);
+}
+
+.form-control-editorial:focus {
+  background-color: var(--color-branco-texto);
+  color: var(--color-tinta-noite);
+  border-color: var(--color-tinta-noite);
+  box-shadow: none;
+}
+
+.form-control-editorial[aria-invalid="true"] {
+  border-color: var(--color-vermelho-hover);
+}
+
+.field-help {
+  font-size: 0.875rem;
+  color: var(--color-tinta-suave);
+}
+
+.field-error {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-vermelho-hover);
+  margin-top: 0.4rem;
+  min-height: 0;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+/* Cards de Radio Selecionaveis */
+.choice-card {
+  position: relative;
+  min-height: 48px;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--color-borda-sutil-tinta);
+  border-radius: 2px;
+  background-color: var(--color-branco-texto);
+  cursor: pointer;
+  transition:
+    border-color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+
+.choice-card:hover {
+  border-color: var(--color-tinta-noite);
+}
+
+.choice-card:active {
+  transform: scale(0.99);
+}
+
+.choice-card:has(.choice-input:focus-visible) {
+  outline: 2px solid var(--color-vermelho-papisa);
+  outline-offset: 2px;
+}
+
+.choice-card.is-selected,
+.choice-card:has(.choice-input:checked) {
+  border: 1.5px solid var(--color-vermelho-papisa);
+  background-color: var(--color-card-destaque);
+}
+
+.choice-card.is-invalid {
+  border-color: var(--color-vermelho-hover);
+}
+
+.choice-indicator {
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-tinta-noite);
+  position: relative;
+  transition: border-color 180ms var(--ease-out);
+}
+
+.choice-indicator::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background-color: var(--color-vermelho-papisa);
+  transform: scale(0.4);
+  opacity: 0;
+  transition:
+    transform 180ms var(--ease-out),
+    opacity 180ms var(--ease-out);
+}
+
+.choice-card.is-selected .choice-indicator,
+.choice-input:checked + .choice-indicator {
+  border-color: var(--color-vermelho-papisa);
+}
+
+.choice-card.is-selected .choice-indicator::after,
+.choice-input:checked + .choice-indicator::after {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.choice-title {
+  font-size: 0.96875rem;
+  font-weight: 600;
+  color: var(--color-tinta-noite);
+  line-height: 1.35;
+}
+
+.choice-meta {
+  font-size: 0.84375rem;
+  color: var(--color-tinta-suave);
+  line-height: 1.4;
+  margin-top: 0.2rem;
+}
+
+/* Painel de Sucesso */
+.success-panel {
+  border: 1.5px solid var(--color-dourado-arcano);
+  background-color: var(--color-card-destaque);
+  border-radius: 2px;
+  padding: 2rem;
+}
+
+.success-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 2px;
+  background-color: var(--color-vermelho-papisa);
+  color: var(--color-branco-texto);
+}
+
+.success-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.5rem, 2.8vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.28;
+  color: var(--color-tinta-noite);
+}
+
+.success-summary {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-tinta-suave);
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-borda-discreta);
+}
+
+/* 6. Acordeao Bootstrap 5 Customizado (Sem Azul Padrao) */
+.accordion-editorial {
+  --bs-accordion-bg: transparent;
+  --bs-accordion-color: var(--color-tinta-noite);
+  --bs-accordion-border-color: var(--color-borda-discreta);
+  --bs-accordion-border-width: 1px;
+  --bs-accordion-border-radius: 0;
+  --bs-accordion-inner-border-radius: 0;
+  --bs-accordion-btn-padding-x: 0;
+  --bs-accordion-btn-padding-y: 1.35rem;
+  --bs-accordion-btn-color: var(--color-tinta-noite);
+  --bs-accordion-btn-bg: transparent;
+  --bs-accordion-btn-focus-box-shadow: none;
+  --bs-accordion-active-color: var(--color-tinta-noite);
+  --bs-accordion-active-bg: transparent;
+  --bs-accordion-body-padding-x: 0;
+  --bs-accordion-body-padding-y: 0;
+  border-top: 1px solid var(--color-borda-discreta);
+  border-bottom: 1px solid var(--color-borda-discreta);
+}
+
+.accordion-editorial .accordion-item {
+  border-inline: 0;
+  border-top: 0;
+}
+
+.accordion-editorial .accordion-item:last-child {
+  border-bottom: 0;
+}
+
+.accordion-editorial .accordion-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  box-shadow: none;
+}
+
+/* Remove o icone azul padrao do Bootstrap ::after e usa o Lucide inline */
+.accordion-editorial .accordion-button::after {
+  display: none;
+  content: none;
+}
+
+.accordion-question {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.35rem, 2.3vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-tinta-noite);
+  transition: color 180ms var(--ease-out);
+}
+
+.accordion-editorial .accordion-button:hover .accordion-question {
+  color: var(--color-vermelho-hover);
+}
+
+.accordion-plus-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--color-tinta-noite);
+  transition: transform 220ms var(--ease-out);
+}
+
+.accordion-editorial .accordion-button:not(.collapsed) .accordion-plus-icon {
+  transform: rotate(45deg);
+}
+
+.accordion-editorial .accordion-body {
+  padding-bottom: 1.5rem;
+  font-size: 0.96875rem;
+  line-height: 1.65;
+  color: var(--color-tinta-suave);
+}
+
+/* 7. Rodape Minimo */
+.site-footer {
+  background-color: var(--color-tinta-noite);
+  color: var(--color-creme-carta);
+  border-top: 1px solid var(--color-borda-discreta);
+}
+
+.footer-brand {
+  font-family: var(--font-editorial);
+  font-size: 1.65rem;
+  font-weight: 500;
+  color: var(--color-creme-carta);
+}
+
+.footer-link {
+  font-size: 0.9375rem;
+  color: var(--color-creme-rodape-suave);
+  transition: color 180ms var(--ease-out);
+}
+
+.footer-link:hover {
+  color: var(--color-branco-texto);
+}
+
+.footer-link:focus-visible {
+  outline-color: var(--color-creme-carta);
+}
+
+/* Preferencia por movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn-back,
+  .btn-papisa-primary,
+  .btn-papisa-outline,
+  .choice-card,
+  .choice-indicator::after,
+  .accordion-plus-icon,
+  .accordion-question {
+    transition-duration: 0.01ms !important;
+  }
+
+  .btn-back:active,
+  .btn-papisa-primary:active,
+  .btn-papisa-outline:active,
+  .choice-card:active {
+    transform: none;
+  }
+}
