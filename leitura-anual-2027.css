@@ -53,6 +53,10 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+.container {
+  --bs-gutter-x: 2rem;
+}
+
 ::selection {
   background-color: var(--color-vermelho-papisa);
   color: var(--color-branco-texto);
@@ -96,8 +100,10 @@ summary:focus-visible {
 
 /* 1. Header Minimo */
 .site-header {
-  background-color: color-mix(in srgb, var(--color-creme-carta) 96%, transparent);
-  backdrop-filter: blur(2px);
+  z-index: 1030;
+  background-color: color-mix(in srgb, var(--color-creme-carta) 94%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-borda-discreta);
 }
 
@@ -138,6 +144,7 @@ summary:focus-visible {
 /* 2. Secoes & Tipografia Editorial */
 .section-hero {
   padding-block: 4.5rem 5rem;
+  border-bottom: 1px solid var(--color-borda-discreta);
 }
 
 .section-band {
@@ -289,11 +296,23 @@ summary:focus-visible {
   border-radius: 2px;
   padding: 2rem;
   background-color: var(--color-creme-carta);
+  transition:
+    border-color 180ms var(--ease-out),
+    transform 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
 }
 
 .offer-card--featured {
   border: 1.5px solid var(--color-dourado-arcano);
   background-color: var(--color-card-destaque);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .offer-card:hover {
+    border-color: var(--color-dourado-arcano);
+    transform: translateY(-4px);
+    box-shadow: 0 18px 44px rgba(43, 18, 16, 0.08);
+  }
 }
 
 @media (min-width: 768px) {
@@ -399,6 +418,7 @@ summary:focus-visible {
   border-radius: 2px;
   padding: 1.75rem;
   background-color: var(--color-creme-carta);
+  box-shadow: 0 16px 48px rgba(43, 18, 16, 0.055);
 }
 
 @media (min-width: 768px) {
@@ -429,7 +449,8 @@ summary:focus-visible {
   font-size: 1rem;
   transition:
     border-color 180ms var(--ease-out),
-    background-color 180ms var(--ease-out);
+    background-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
 }
 
 .form-control-editorial:hover {
@@ -440,7 +461,7 @@ summary:focus-visible {
   background-color: var(--color-branco-texto);
   color: var(--color-tinta-noite);
   border-color: var(--color-tinta-noite);
-  box-shadow: none;
+  box-shadow: 0 0 0 3px rgba(217, 35, 35, 0.08);
 }
 
 .form-control-editorial[aria-invalid="true"] {
