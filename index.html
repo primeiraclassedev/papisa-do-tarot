@@ -15,16 +15,22 @@
   <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
 
-  <!-- Bootstrap 5.3.3 & Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
-  <!-- Identidade Visual Editorial -->
+  <!-- Bootstrap 5.3.3 & Design System Unificado -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Scripts com defer -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
 </head>
 <body>
+  <a href="#conteudo-principal" class="visually-hidden-focusable skip-link">
+    Pular para o conteúdo principal
+  </a>
 
   <!-- Header Editorial Minimalista -->
   <header class="site-header sticky-top" id="siteHeader">
@@ -36,7 +42,7 @@
 
         <button class="navbar-toggler editorial-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Alternar menu de navegação">
           <span class="mono-label">MENU</span>
-          <i class="bi bi-list ms-1" aria-hidden="true"></i>
+          <i data-lucide="menu" class="icon-sm" stroke-width="1.5" aria-hidden="true"></i>
         </button>
 
         <div class="collapse navbar-collapse" id="mainNav">
@@ -59,22 +65,27 @@
           </ul>
 
           <div class="d-flex mt-3 mt-lg-0">
-            <button type="button" class="btn btn-editorial-primary" onclick="abrirWhatsApp('consulta')">
-              Agendar Consulta
-              <i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i>
-            </button>
+            <a
+              href="https://wa.me/5586988827270?text=Ol%C3%A1%2C%20Sarah!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20Consulta%20de%20Tar%C3%B4%20Individual%20online.%20Pode%20me%20informar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-editorial btn-editorial-primary"
+              data-whatsapp="consulta"
+            >
+              <span>Agendar Consulta</span>
+              <i data-lucide="arrow-up-right" class="icon-sm" stroke-width="1.5" aria-hidden="true"></i>
+            </a>
           </div>
         </div>
       </div>
     </nav>
   </header>
 
-  <main>
+  <main id="conteudo-principal">
     <!-- 1. Hero Assimétrico (7/5 Colunas) -->
     <section class="hero-section" id="inicio">
       <div class="container">
         <div class="row align-items-center g-5">
-          <!-- Coluna Esquerda (7 cols) -->
           <div class="col-lg-7 hero-copy" data-reveal>
             <div class="mono-tag mb-4">
               <span class="gold-diamond" aria-hidden="true"></span>
@@ -90,14 +101,20 @@
             </p>
 
             <div class="d-flex flex-wrap gap-3 hero-actions">
-              <button type="button" class="btn btn-editorial-primary btn-lg-editorial" onclick="abrirWhatsApp('consulta')">
-                <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>
-                Agendar Consulta no WhatsApp
-              </button>
+              <a
+                href="https://wa.me/5586988827270?text=Ol%C3%A1%2C%20Sarah!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20Consulta%20de%20Tar%C3%B4%20Individual%20online.%20Pode%20me%20informar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-editorial btn-editorial-primary btn-lg-editorial"
+                data-whatsapp="consulta"
+              >
+                <i data-lucide="message-circle" class="icon-sm" stroke-width="1.5" aria-hidden="true"></i>
+                <span>Agendar Consulta no WhatsApp</span>
+              </a>
 
-              <a href="#papisacast" class="btn btn-editorial-outline btn-lg-editorial">
-                <i class="bi bi-headphones me-2" aria-hidden="true"></i>
-                Ouvir PapisaCast
+              <a href="#papisacast" class="btn-editorial btn-editorial-outline btn-lg-editorial">
+                <i data-lucide="headphones" class="icon-sm" stroke-width="1.5" aria-hidden="true"></i>
+                <span>Ouvir PapisaCast</span>
               </a>
             </div>
 
@@ -107,7 +124,6 @@
             </div>
           </div>
 
-          <!-- Coluna Direita (5 cols) — Moldura Proporção Carta 3:4 -->
           <div class="col-lg-5" data-reveal>
             <figure class="tarot-plate mb-0">
               <div class="tarot-frame">
@@ -148,14 +164,16 @@
       </div>
     </div>
 
-    <!-- 3. Seção "Sobre a Sarah" (Diagramação de Revista) -->
+    <!-- 3. Seção "Sobre a Sarah" -->
     <section class="about-section" id="sobre">
       <div class="container">
         <div class="row g-5">
-          <!-- Coluna Lateral Estreita: Ficha Técnica & Citação -->
           <aside class="col-lg-4" data-reveal>
             <div class="editorial-dossier">
-              <span class="section-index">01 / PERFIL EDITORIAL</span>
+              <span class="section-index">
+                <span class="eyebrow-rule" aria-hidden="true"></span>
+                <span>01 / PERFIL EDITORIAL</span>
+              </span>
               <h2 class="section-heading mt-2 mb-4">Chegou agora? Posso me apresentar.</h2>
 
               <dl class="dossier-list mb-4">
@@ -190,7 +208,6 @@
             </div>
           </aside>
 
-          <!-- Coluna Principal: Texto Oficial Integral com Capitular -->
           <div class="col-lg-8" data-reveal>
             <article class="magazine-essay">
               <div class="essay-header mb-4 pb-3">
@@ -221,12 +238,15 @@
       </div>
     </section>
 
-    <!-- 4. Atendimentos e Aulas (Lista Editorial Numerada — Sem Cards Genéricos) -->
+    <!-- 4. Atendimentos e Aulas -->
     <section class="services-section" id="atendimentos">
       <div class="container">
         <div class="row align-items-end mb-5 g-4" data-reveal>
           <div class="col-lg-7">
-            <span class="section-index">02 / AGENDA &amp; FORMAÇÃO</span>
+            <span class="section-index">
+              <span class="eyebrow-rule" aria-hidden="true"></span>
+              <span>02 / AGENDA &amp; FORMAÇÃO</span>
+            </span>
             <h2 class="section-heading mt-2 mb-0">Atendimentos, Aulas e Comunidade</h2>
           </div>
           <div class="col-lg-5">
@@ -251,10 +271,16 @@
                 </p>
               </div>
               <div class="col-md-4 col-lg-3 text-md-end">
-                <button type="button" class="btn btn-editorial-primary w-100 w-md-auto" onclick="abrirWhatsApp('consulta')">
-                  Agendar Consulta
-                  <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
-                </button>
+                <a
+                  href="https://wa.me/5586988827270?text=Ol%C3%A1%2C%20Sarah!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20Consulta%20de%20Tar%C3%B4%20Individual%20online.%20Pode%20me%20informar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-editorial btn-editorial-primary w-100 w-md-auto"
+                  data-whatsapp="consulta"
+                >
+                  <span>Agendar Consulta</span>
+                  <i data-lucide="arrow-right" class="icon-sm" stroke-width="1.5" aria-hidden="true"></i>
+                </a>
               </div>
             </div>
           </div>
@@ -273,10 +299,16 @@
                 </p>
               </div>
               <div class="col-md-4 col-lg-3 text-md-end">
-                <button type="button" class="btn btn-editorial-outline w-100 w-md-auto" onclick="abrirWhatsApp('escola')">
-                  Saber sobre Aulas
-                  <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
-                </button>
+                <a
+                  href="https://wa.me/5586988827270?text=Ol%C3%A1%2C%20Sarah!%20Vim%20pelo%20seu%20site%20e%20tenho%20interesse%20nas%20Aulas%20e%20Forma%C3%A7%C3%A3o%20de%20Tar%C3%B4%20na%20Escola%20Conjunctio.%20Como%20funcionam%20as%20pr%C3%B3ximas%20turmas%3F"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-editorial btn-editorial-outline w-100 w-md-auto"
+                  data-whatsapp="escola"
+                >
+                  <span>Saber sobre Aulas</span>
+                  <i data-lucide="arrow-right" class="icon-sm" stroke-width="1.5" aria-hidden="true"></i>
+                </a>
               </div>
             </div>
           </div>
@@ -295,10 +327,16 @@
                 </p>
               </div>
               <div class="col-md-4 col-lg-3 text-md-end">
-                <button type="button" class="btn btn-editorial-outline w-100 w-md-auto" onclick="abrirWhatsApp('comunidade')">
-                  Solicitar Acesso
-                  <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
-                </button>
+                <a
+                  href="https://wa.me/5586988827270?text=Ol%C3%A1%2C%20Sarah!%20Quero%20entrar%20no%20grupo%20or%C3%A1culo%20no%20WhatsApp.%20Pode%20me%20passar%20o%20link%3F"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-editorial btn-editorial-outline w-100 w-md-auto"
+                  data-whatsapp="comunidade"
+                >
+                  <span>Solicitar Acesso</span>
+                  <i data-lucide="arrow-right" class="icon-sm" stroke-width="1.5" aria-hidden="true"></i>
+                </a>
               </div>
             </div>
           </div>
@@ -308,16 +346,19 @@
         <div class="annual-highlight mt-5" data-reveal>
           <div class="row align-items-center g-4">
             <div class="col-lg-8">
-              <span class="section-index">LEITURA ANUAL 2027</span>
+              <span class="section-index">
+                <span class="eyebrow-rule" aria-hidden="true"></span>
+                <span>LEITURA ANUAL 2027</span>
+              </span>
               <h3 class="ledger-title mt-2 mb-2">Planeje seu 2027 com o tarô</h3>
               <p class="ledger-desc mb-0">
                 Mandala Anual 2027 Completa por <strong>R$ 400 no Pix</strong> (leitura de 1h30 por vídeo, mês a mês, com gravação e acompanhamento) ou o manual Energias 2027 por <strong>R$ 197 no Pix</strong>, em PDF por e-mail.
               </p>
             </div>
             <div class="col-lg-4 text-lg-end">
-              <a href="leitura-anual-2027.html" class="btn btn-editorial-primary btn-lg-editorial">
-                Ver a Leitura Anual 2027
-                <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+              <a href="leitura-anual-2027.html" class="btn-editorial btn-editorial-primary btn-lg-editorial">
+                <span>Ver a Leitura Anual 2027</span>
+                <i data-lucide="arrow-right" class="icon-sm" stroke-width="1.5" aria-hidden="true"></i>
               </a>
             </div>
           </div>
@@ -329,9 +370,8 @@
     <section class="podcast-section" id="papisacast">
       <div class="container">
         <div class="row align-items-center g-5">
-          <!-- Coluna Esquerda (5 cols): Capa Quadrada 1:1 do Podcast -->
           <div class="col-lg-5" data-reveal>
-            <figure class="podcast-cover-frame">
+            <figure class="podcast-cover-frame mb-0">
               <img
                 src="assets/img/papisa_cast.webp"
                 alt="Capa do podcast PapisaCast por Sarah Gomes"
@@ -343,9 +383,11 @@
             </figure>
           </div>
 
-          <!-- Coluna Direita (7 cols): Apresentação & Links Reais -->
           <div class="col-lg-7" data-reveal>
-            <span class="section-index text-gold-accent">03 / PODCAST</span>
+            <span class="section-index text-gold-accent">
+              <span class="eyebrow-rule" aria-hidden="true"></span>
+              <span>03 / PODCAST</span>
+            </span>
             <h2 class="section-heading text-cream mt-2 mb-4">PapisaCast</h2>
 
             <p class="podcast-lead mb-4">
@@ -357,14 +399,24 @@
             </p>
 
             <div class="d-flex flex-wrap gap-3">
-              <a href="https://open.spotify.com/show/1Yp1RqwWb3w6y8RJ3cipdU?si=nInZbuR6TMCg0piNfC6tKw&nd=1&dlsi=aab4ea619e8c4082" target="_blank" rel="noopener noreferrer" class="btn btn-editorial-primary btn-lg-editorial">
-                <i class="bi bi-spotify me-2" aria-hidden="true"></i>
-                Ouvir no Spotify
+              <a
+                href="https://open.spotify.com/show/1Yp1RqwWb3w6y8RJ3cipdU?si=nInZbuR6TMCg0piNfC6tKw&nd=1&dlsi=aab4ea619e8c4082"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-editorial btn-editorial-primary btn-lg-editorial"
+              >
+                <i data-lucide="radio" class="icon-sm" stroke-width="1.5" aria-hidden="true"></i>
+                <span>Ouvir no Spotify</span>
               </a>
 
-              <a href="https://www.youtube.com/@PapisaCast" target="_blank" rel="noopener noreferrer" class="btn btn-editorial-cream-outline btn-lg-editorial">
-                <i class="bi bi-youtube me-2" aria-hidden="true"></i>
-                Assistir no YouTube
+              <a
+                href="https://www.youtube.com/@PapisaCast"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-editorial btn-editorial-cream-outline btn-lg-editorial"
+              >
+                <i data-lucide="play" class="icon-sm" stroke-width="1.5" aria-hidden="true"></i>
+                <span>Assistir no YouTube</span>
               </a>
             </div>
           </div>
@@ -373,14 +425,16 @@
     </section>
   </main>
 
-  <!-- 6. Chamada para Comunidade & Rodapé (#1D3557) -->
-  <footer class="site-footer" id="comunidade">
+  <!-- 6. Comunidade & Rodapé Unificado -->
+  <footer class="site-footer site-footer-home" id="comunidade">
     <div class="container">
-      <!-- Chamada para Comunidade Oficial -->
       <div class="community-band pb-5 mb-5" data-reveal>
         <div class="row align-items-center g-4">
           <div class="col-lg-7">
-            <span class="section-index text-gold-accent">04 / COMUNIDADE OFICIAL</span>
+            <span class="section-index text-gold-accent">
+              <span class="eyebrow-rule" aria-hidden="true"></span>
+              <span>04 / COMUNIDADE OFICIAL</span>
+            </span>
             <h2 class="community-title mt-2 mb-3">
               Se achegue e faça parte do Grupo Oficial no WhatsApp.
             </h2>
@@ -390,30 +444,41 @@
           </div>
           <div class="col-lg-5 text-lg-end">
             <div class="d-flex flex-wrap justify-content-lg-end gap-3">
-              <a href="https://wa.me/5586988827270?text=Ol%C3%A1%2C%20Sarah!%20Quero%20entrar%20no%20grupo%20or%C3%A1culo%20no%20WhatsApp.%20Pode%20me%20passar%20o%20link%3F" target="_blank" rel="noopener noreferrer" class="btn btn-editorial-primary btn-lg-editorial">
-                <i class="bi bi-people me-2" aria-hidden="true"></i>
-                Pedir entrada no grupo oráculo
+              <a
+                href="https://wa.me/5586988827270?text=Ol%C3%A1%2C%20Sarah!%20Quero%20entrar%20no%20grupo%20or%C3%A1culo%20no%20WhatsApp.%20Pode%20me%20passar%20o%20link%3F"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-editorial btn-editorial-primary btn-lg-editorial"
+                data-whatsapp="comunidade"
+              >
+                <i data-lucide="users" class="icon-sm" stroke-width="1.5" aria-hidden="true"></i>
+                <span>Pedir entrada no grupo oráculo</span>
               </a>
-              <button type="button" class="btn btn-editorial-cream-outline btn-lg-editorial" onclick="abrirWhatsApp('geral')">
-                Falar com a Sarah
-              </button>
+              <a
+                href="https://wa.me/5586988827270?text=Ol%C3%A1%2C%20Sarah!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20conversar%20sobre%20seus%20atendimentos%20e%20projetos."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-editorial btn-editorial-cream-outline btn-lg-editorial"
+                data-whatsapp="geral"
+              >
+                <span>Falar com a Sarah</span>
+              </a>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Grade Estruturada do Rodapé -->
       <div class="row g-5 pb-5">
         <div class="col-lg-4">
-          <div class="footer-brand mb-3">
+          <div class="mb-3">
             <span class="brand-name text-cream">Papisa do Tarot</span>
           </div>
           <p class="footer-bio mb-4">
             Sarah — Cartomante, criadora de conteúdo desde 2020, professora na Escola Conjunctio e apresentadora do PapisaCast. Consultas online para todo o Brasil; Escola Conjunctio presencial em Teresina/PI e online.
           </p>
           <a href="https://wa.me/5586988827270" target="_blank" rel="noopener noreferrer" class="footer-direct-link">
-            <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>
-            +55 (86) 98882-7270
+            <i data-lucide="message-circle" class="icon-sm" stroke-width="1.5" aria-hidden="true"></i>
+            <span>+55 (86) 98882-7270</span>
           </a>
         </div>
 
@@ -437,39 +502,57 @@
               </a>
             </li>
             <li>
-              <a href="https://wa.me/5586988827270?text=Ol%C3%A1%2C%20Sarah!%20Quero%20entrar%20no%20grupo%20or%C3%A1culo%20no%20WhatsApp.%20Pode%20me%20passar%20o%20link%3F" target="_blank" rel="noopener noreferrer">
+              <a
+                href="https://wa.me/5586988827270?text=Ol%C3%A1%2C%20Sarah!%20Quero%20entrar%20no%20grupo%20or%C3%A1culo%20no%20WhatsApp.%20Pode%20me%20passar%20o%20link%3F"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-whatsapp="comunidade"
+              >
                 Grupo oráculo (pedir entrada)
               </a>
             </li>
             <li>
-              <button type="button" class="footer-link-btn" onclick="abrirWhatsApp('consulta')">
+              <a
+                href="https://wa.me/5586988827270?text=Ol%C3%A1%2C%20Sarah!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20Consulta%20de%20Tar%C3%B4%20Individual%20online.%20Pode%20me%20informar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-whatsapp="consulta"
+              >
                 Agendar Consulta
-              </button>
+              </a>
             </li>
             <li>
-              <button type="button" class="footer-link-btn" onclick="abrirWhatsApp('escola')">
+              <a
+                href="https://wa.me/5586988827270?text=Ol%C3%A1%2C%20Sarah!%20Vim%20pelo%20seu%20site%20e%20tenho%20interesse%20nas%20Aulas%20e%20Forma%C3%A7%C3%A3o%20de%20Tar%C3%B4%20na%20Escola%20Conjunctio.%20Como%20funcionam%20as%20pr%C3%B3ximas%20turmas%3F"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-whatsapp="escola"
+              >
                 Escola Conjunctio
-              </button>
+              </a>
             </li>
           </ul>
         </div>
 
         <div class="col-md-4 col-lg-3">
           <h3 class="footer-col-title mb-3">Canais &amp; Redes</h3>
-          <ul class="list-unstyled footer-links footer-socials mb-0">
+          <ul class="list-unstyled footer-links mb-0">
             <li>
               <a href="https://www.instagram.com/papisadotarot/" target="_blank" rel="noopener noreferrer">
-                <i class="bi bi-instagram me-2" aria-hidden="true"></i>Instagram (@papisadotarot)
+                <i data-lucide="instagram" class="icon-sm" stroke-width="1.5" aria-hidden="true"></i>
+                <span>Instagram (@papisadotarot)</span>
               </a>
             </li>
             <li>
               <a href="https://open.spotify.com/show/1Yp1RqwWb3w6y8RJ3cipdU?si=nInZbuR6TMCg0piNfC6tKw&nd=1&dlsi=aab4ea619e8c4082" target="_blank" rel="noopener noreferrer">
-                <i class="bi bi-spotify me-2" aria-hidden="true"></i>Spotify (PapisaCast)
+                <i data-lucide="radio" class="icon-sm" stroke-width="1.5" aria-hidden="true"></i>
+                <span>Spotify (PapisaCast)</span>
               </a>
             </li>
             <li>
               <a href="https://www.youtube.com/@PapisaCast" target="_blank" rel="noopener noreferrer">
-                <i class="bi bi-youtube me-2" aria-hidden="true"></i>YouTube
+                <i data-lucide="play" class="icon-sm" stroke-width="1.5" aria-hidden="true"></i>
+                <span>YouTube</span>
               </a>
             </li>
           </ul>
@@ -478,7 +561,7 @@
 
       <!-- Colofão -->
       <div class="footer-colophon pt-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
-        <span class="mono-meta">© <span id="current-year">2026</span> SARAH — PAPISA DO TAROT. TODOS OS DIREITOS RESERVADOS.</span>
+        <span class="mono-meta">© <span class="js-current-year"></span> SARAH — PAPISA DO TAROT. TODOS OS DIREITOS RESERVADOS.</span>
         <span class="mono-meta">TERESINA / PIAUÍ • BRASIL</span>
       </div>
     </div>
@@ -486,16 +569,13 @@
 
   <a
     class="whatsapp-float"
-    href="https://wa.me/5586988827270?text=Ol%C3%A1%2C%20Sarah!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20conversar%20sobre%20seus%20atendimentos."
+    href="https://wa.me/5586988827270?text=Ol%C3%A1%2C%20Sarah!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20conversar%20sobre%20seus%20atendimentos%20e%20projetos."
     target="_blank"
     rel="noopener noreferrer"
+    data-whatsapp="geral"
     aria-label="Conversar com a Sarah no WhatsApp"
   >
-    <i class="bi bi-whatsapp" aria-hidden="true"></i>
+    <i data-lucide="message-circle" class="icon-md" stroke-width="1.5" aria-hidden="true"></i>
   </a>
-
-  <!-- Bootstrap 5.3.3 Bundle -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-  <script src="assets/js/script.js"></script>
 </body>
 </html>

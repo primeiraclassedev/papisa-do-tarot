@@ -1,0 +1,314 @@
+/* ==========================================================================
+   TOKENS GLOBAIS — SARAH (PAPISA DO TAROT)
+   Direção de Arte: Livro de Arte Contemporâneo & Tarô Clássico
+   ========================================================================== */
+
+:root {
+  /* Paleta Estrita da Marca */
+  --color-creme-carta: #F7EFE3;
+  --color-tinta-noite: #2B1210;
+  --color-vermelho-papisa: #D92323;
+  --color-vermelho-texto: #B51B1B; /* Contraste >= 4.5:1 sobre creme para textos pequenos */
+  --color-azul-noite: #1D3557;
+  --color-dourado-arcano: #C9A227;
+  --color-branco-puro: #FFFFFF;
+
+  /* Derivações Tonais Controladas */
+  --color-card-destaque: color-mix(in srgb, var(--color-creme-carta) 88%, var(--color-dourado-arcano) 12%);
+  --color-tinta-suave: color-mix(in srgb, var(--color-tinta-noite) 84%, var(--color-creme-carta) 16%);
+  --color-tinta-media: color-mix(in srgb, var(--color-tinta-noite) 68%, var(--color-creme-carta) 32%);
+  --color-borda-tinta: color-mix(in srgb, var(--color-tinta-noite) 22%, transparent);
+  --color-borda-dourada: color-mix(in srgb, var(--color-dourado-arcano) 48%, transparent);
+  --color-creme-suave: color-mix(in srgb, var(--color-creme-carta) 82%, transparent);
+  --color-creme-borda: color-mix(in srgb, var(--color-creme-carta) 24%, transparent);
+
+  /* Tipografia */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* Curvas de Movimento */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Sobrescrita de Tokens Bootstrap 5 (Cantos Secos / Zero Sombras) */
+  --bs-border-radius: 0px;
+  --bs-border-radius-sm: 0px;
+  --bs-border-radius-lg: 0px;
+  --bs-border-radius-xl: 0px;
+  --bs-border-radius-pill: 0px;
+  --bs-body-bg: var(--color-creme-carta);
+  --bs-body-color: var(--color-tinta-noite);
+  --bs-body-font-family: var(--font-body);
+  --bs-heading-color: var(--color-tinta-noite);
+  --bs-primary: var(--color-vermelho-papisa);
+  --bs-primary-rgb: 217, 35, 35;
+  --bs-link-color: var(--color-vermelho-texto);
+  --bs-link-hover-color: var(--color-tinta-noite);
+  --bs-border-color: var(--color-borda-tinta);
+  --bs-focus-ring-width: 2px;
+  --bs-focus-ring-opacity: 1;
+  --bs-focus-ring-color: var(--color-vermelho-texto);
+}
+
+/* Base Global & Acessibilidade */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background-color: var(--color-creme-carta);
+  color: var(--color-tinta-noite);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+.container {
+  --bs-gutter-x: 2rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  background-color: var(--color-vermelho-papisa);
+  color: var(--color-creme-carta);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition:
+    color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-vermelho-texto);
+  outline-offset: 3px;
+  box-shadow: none !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1080;
+  background-color: var(--color-tinta-noite);
+  color: var(--color-creme-carta);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--color-dourado-arcano);
+}
+
+/* Ícones Lucide Padronizados */
+.icon-sm {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.icon-md {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+/* Tipografia Monoespaçada Utilitária */
+.mono-tag,
+.mono-meta,
+.mono-label,
+.section-index {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.mono-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--color-tinta-noite);
+}
+
+.mono-meta {
+  color: var(--color-tinta-media);
+}
+
+.section-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--color-vermelho-texto);
+}
+
+.eyebrow-rule {
+  display: inline-block;
+  width: 1.75rem;
+  height: 1px;
+  background-color: var(--color-dourado-arcano);
+  flex-shrink: 0;
+}
+
+.gold-diamond {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--color-dourado-arcano);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.text-gold-accent {
+  color: var(--color-dourado-arcano) !important;
+}
+
+.text-cream {
+  color: var(--color-creme-carta) !important;
+}
+
+/* Botões Secos Compartilhados */
+.btn-editorial {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.45rem;
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  transition:
+    background-color 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    transform 140ms var(--ease-out);
+}
+
+.btn-editorial:active {
+  transform: scale(0.97);
+}
+
+.btn-lg-editorial {
+  padding: 1rem 1.75rem;
+  min-height: 50px;
+}
+
+.btn-editorial-primary {
+  background-color: var(--color-vermelho-papisa);
+  color: var(--color-creme-carta);
+  border: 1px solid var(--color-vermelho-papisa);
+}
+
+.btn-editorial-primary:hover,
+.btn-editorial-primary:focus-visible {
+  background-color: var(--color-tinta-noite);
+  border-color: var(--color-tinta-noite);
+  color: var(--color-creme-carta);
+}
+
+.btn-editorial-outline {
+  background-color: transparent;
+  color: var(--color-tinta-noite);
+  border: 1px solid var(--color-tinta-noite);
+}
+
+.btn-editorial-outline:hover,
+.btn-editorial-outline:focus-visible {
+  background-color: var(--color-tinta-noite);
+  border-color: var(--color-tinta-noite);
+  color: var(--color-creme-carta);
+}
+
+.btn-editorial-cream-outline {
+  background-color: transparent;
+  color: var(--color-creme-carta);
+  border: 1px solid color-mix(in srgb, var(--color-creme-carta) 55%, transparent);
+}
+
+.btn-editorial-cream-outline:hover,
+.btn-editorial-cream-outline:focus-visible {
+  background-color: var(--color-creme-carta);
+  border-color: var(--color-creme-carta);
+  color: var(--color-azul-noite);
+}
+
+/* Header Compartilhado */
+.site-header {
+  z-index: 1030;
+  background-color: color-mix(in srgb, var(--color-creme-carta) 94%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-borda-tinta);
+  padding: 0.7rem 0;
+  transition: border-color 220ms var(--ease-out), padding 220ms var(--ease-out);
+}
+
+.site-header.is-scrolled {
+  border-bottom-color: var(--color-tinta-noite);
+  padding: 0.45rem 0;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.45rem, 2.5vw, 1.7rem);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--color-tinta-noite);
+}
+
+/* Rodapé Unificado em Azul-Noite (#1D3557) */
+.site-footer {
+  background-color: var(--color-azul-noite);
+  color: var(--color-creme-carta);
+  border-top: 1px solid var(--color-borda-dourada);
+}
+
+.site-footer .mono-meta {
+  color: color-mix(in srgb, var(--color-creme-carta) 70%, transparent);
+}
+
+.site-footer a:focus-visible,
+.site-footer button:focus-visible {
+  outline-color: var(--color-creme-carta);
+}
+
+.footer-colophon {
+  border-top: 1px solid var(--color-creme-borda);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn-editorial,
+  .site-header {
+    transition: none !important;
+  }
+
+  .btn-editorial:active {
+    transform: none;
+  }
+}
