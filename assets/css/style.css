@@ -213,6 +213,10 @@ a {
   padding: 0.35rem 0;
 }
 
+.site-header .navbar .container {
+  flex-wrap: nowrap;
+}
+
 .editorial-brand {
   display: inline-flex;
   align-items: center;
@@ -233,9 +237,9 @@ a {
 
 .brand-name {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.25rem;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  font-size: clamp(1.45rem, 2.5vw, 1.7rem);
+  letter-spacing: -0.01em;
   line-height: 1;
 }
 
