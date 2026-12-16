@@ -10,11 +10,13 @@
   --brand-red: #D92323;
   --night-blue: #1D3557;
   --arcane-gold: #C9A227;
+  --brand-red-dark: #B51B1B; /* variação escurecida do vermelho, p/ texto pequeno e foco */
 
   /* Tipografia */
   --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'Plus Jakarta Sans', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
   /* Sobrescrita de Tokens Bootstrap (Cantos Secos) */
   --bs-border-radius: 0px;
@@ -43,6 +45,10 @@ body {
   overflow-x: hidden;
 }
 
+.container {
+  --bs-gutter-x: 2rem;
+}
+
 img {
   max-width: 100%;
   height: auto;
@@ -60,7 +66,7 @@ a {
 }
 
 :focus-visible {
-  outline: 1px solid var(--arcane-gold);
+  outline: 2px solid var(--brand-red-dark);
   outline-offset: 3px;
   box-shadow: none !important;
 }
@@ -133,7 +139,17 @@ a {
   letter-spacing: 0.11em;
   text-transform: uppercase;
   padding: 0.85rem 1.4rem;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition:
+    background-color 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    transform 140ms var(--ease-out);
+}
+
+.btn:active,
+.editorial-toggler:active,
+.footer-link-btn:active {
+  transform: scale(0.97);
 }
 
 .btn-lg-editorial {
@@ -183,7 +199,10 @@ a {
    1. Header Editorial Minimalista
    ========================================================================== */
 .site-header {
-  background-color: var(--bg-cream);
+  z-index: 1030;
+  background-color: rgba(247, 239, 227, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(43, 18, 16, 0.22);
   padding: 0.65rem 0;
   transition: border-color 0.25s ease, padding 0.25s ease;
@@ -263,6 +282,20 @@ a {
    ========================================================================== */
 .hero-section {
   padding: clamp(3.5rem, 6vw, 5.5rem) 0 clamp(4rem, 6vw, 6rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  width: 32rem;
+  height: 32rem;
+  left: -22rem;
+  bottom: -20rem;
+  border: 1px solid rgba(201, 162, 39, 0.18);
+  border-radius: 50%;
+  pointer-events: none;
 }
 
 .hero-title {
@@ -315,7 +348,7 @@ a {
 
 .tarot-media {
   aspect-ratio: 3 / 4;
-  width: 120%;
+  width: 100%;
   overflow: hidden;
   background-color: var(--bg-cream);
 }
@@ -428,7 +461,7 @@ a {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.14em;
-  color: var(--brand-red);
+  color: var(--brand-red-dark);
 }
 
 .magazine-essay {
@@ -489,7 +522,9 @@ a {
 .ledger-row {
   padding: 2.25rem 0;
   border-bottom: 1px solid rgba(43, 18, 16, 0.22);
-  transition: border-color 0.2s ease;
+  transition:
+    border-color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out);
 }
 
 .ledger-row:last-child {
@@ -498,6 +533,7 @@ a {
 
 .ledger-row:hover {
   border-bottom-color: var(--arcane-gold);
+  background-color: rgba(201, 162, 39, 0.035);
 }
 
 .roman-numeral {
@@ -545,6 +581,7 @@ a {
   border: 1px solid rgba(201, 162, 39, 0.4);
   overflow: hidden;
   background-color: var(--night-blue);
+  box-shadow: 0 22px 60px rgba(14, 28, 48, 0.28);
 }
 
 .podcast-cover-img {
@@ -702,4 +739,38 @@ a {
   .editorial-nav .nav-link.active::after {
     display: none;
   }
+}
+
+/* Destaque Leitura Anual 2027 (home) */
+.annual-highlight {
+  border: 1px solid var(--text-ink);
+  border-left: 4px solid var(--brand-red);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Botão flutuante de WhatsApp */
+.whatsapp-float {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 1030;
+  width: 3.25rem;
+  height: 3.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--brand-red);
+  color: #fff;
+  font-size: 1.45rem;
+  box-shadow: 0 6px 18px rgba(43, 18, 16, 0.28);
+}
+.whatsapp-float:hover,
+.whatsapp-float:focus-visible {
+  background: var(--brand-red-dark);
+  color: #fff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .whatsapp-float { transition: background-color 0.2s ease; }
 }

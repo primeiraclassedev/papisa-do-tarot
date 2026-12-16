@@ -379,7 +379,32 @@ function initInscricaoForm() {
         throw new Error('Função de envio não encontrada.');
       }
 
-      await window.submitLeituraAnual2027(formData);
+      const resultado = await window.submitLeituraAnual2027(formData);
+
+      if (!resultado || resultado.ok !== true) {
+        // Destino ainda não conectado: não dizer que a inscrição foi
+        // registrada. Mostra aviso honesto com botão de WhatsApp.
+        const fallback = document.getElementById('fallback-state');
+        const fallbackLink = document.getElementById('fallback-whatsapp-link');
+        if (fallbackLink) {
+          const texto =
+            'Olá, Sarah! Quero concluir minha inscrição na Leitura Anual 2027. ' +
+            'Opção: ' + formData.modalidade +
+            '. Nome: ' + formData.nome +
+            '. Pagamento: ' + formData.formaPagamento + '.';
+          fallbackLink.href =
+            'https://wa.me/5586988827270?text=' + encodeURIComponent(texto);
+        }
+        if (fallback) {
+          fallback.classList.remove('d-none');
+          fallback.focus();
+        }
+        submitButton.disabled = false;
+        if (submitLabel) {
+          submitLabel.textContent = originalLabelText;
+        }
+        return;
+      }
 
       form.classList.add('d-none');
       if (successSummary) {

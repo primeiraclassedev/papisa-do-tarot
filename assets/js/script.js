@@ -7,11 +7,11 @@ const WHATSAPP_NUMBER = '5586988827270';
 
 const WHATSAPP_MESSAGES = {
   consulta:
-    'Olá, Sarah! Vim pelo seu site e gostaria de agendar uma Consulta de Tarô Individual. Pode me informar os horários e modalidades (online ou presencial em Teresina)?',
+    'Olá, Sarah! Vim pelo seu site e gostaria de agendar uma Consulta de Tarô Individual online. Pode me informar os horários disponíveis?',
   escola:
     'Olá, Sarah! Vim pelo seu site e tenho interesse nas Aulas e Formação de Tarô na Escola Conjunctio. Como funcionam as próximas turmas?',
   comunidade:
-    'Olá, Sarah! Gostaria de receber informações e o link para participar da Comunidade Exclusiva no WhatsApp.',
+    'Olá, Sarah! Quero entrar no grupo oráculo no WhatsApp. Pode me passar o link?',
   geral:
     'Olá, Sarah! Vim pelo seu site e gostaria de conversar sobre seus atendimentos e projetos.'
 };
